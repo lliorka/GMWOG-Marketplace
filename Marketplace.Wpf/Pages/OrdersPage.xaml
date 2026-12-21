@@ -1,0 +1,31 @@
+<Page x:Class="Marketplace.Wpf.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Мои заказы">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="История заказов" Style="{StaticResource Header}"/>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="4,0"/>
+            <ComboBox x:Name="SortBox" Width="200" SelectionChanged="Sort_Changed">
+                <ComboBoxItem Content="Сначала новые" IsSelected="True"/>
+                <ComboBoxItem Content="Сначала старые"/>
+            </ComboBox>
+            <Button Content="Открыть заказ" Click="Open_Click"/>
+        </StackPanel>
+
+        <TextBlock x:Name="EmptyText" DockPanel.Dock="Top" Text="Вы ещё ничего не заказывали."
+                   FontSize="15" Foreground="{StaticResource MutedBrush}" Margin="4"/>
+
+        <DataGrid x:Name="OrdersGrid" MouseDoubleClick="OrdersGrid_DoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding OrderId}" Width="60"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="140"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="150"/>
+                <DataGridTextColumn Header="Куда" Binding="{Binding Destination, Mode=OneWay}" Width="*"/>
+                <DataGridTextColumn Header="Товаров" Binding="{Binding ItemsCount}" Width="80"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Total, StringFormat={}{0:N2} ₽}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

@@ -1,0 +1,34 @@
+<Window x:Class="Marketplace.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GMWOG || GG.MOW || WONGG — онлайн-маркетплейс"
+        Width="1200" Height="780" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <DockPanel>
+        <!-- Верхнее меню -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource AccentDarkBrush}" Padding="12,6">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="GMWOG" Foreground="White" FontSize="22" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="4,0,24,0"/>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserText" Foreground="White" VerticalAlignment="Center" Margin="8,0"/>
+                    <Button x:Name="LoginButton" Content="Войти" Style="{StaticResource NavButton}" Click="Login_Click"/>
+                    <Button x:Name="RegisterButton" Content="Регистрация" Style="{StaticResource NavButton}" Click="Register_Click"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" Style="{StaticResource NavButton}" Click="Logout_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Каталог" Style="{StaticResource NavButton}" Click="Catalog_Click"/>
+                    <Button x:Name="FavoritesButton" Content="♥ Избранное" Style="{StaticResource NavButton}" Click="Favorites_Click"/>
+                    <Button x:Name="CartButton" Content="🛒 Корзина" Style="{StaticResource NavButton}" Click="Cart_Click"/>
+                    <Button x:Name="OrdersButton" Content="Мои заказы" Style="{StaticResource NavButton}" Click="Orders_Click"/>
+                    <Button x:Name="AdminButton" Content="⚙ Администрирование" Style="{StaticResource NavButton}" Click="Admin_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Padding="16"/>
+    </DockPanel>
+</Window>

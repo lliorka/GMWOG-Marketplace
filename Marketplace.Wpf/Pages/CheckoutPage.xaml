@@ -1,0 +1,46 @@
+<Page x:Class="Marketplace.Wpf.Pages.CheckoutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оформление заказа">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+            <Button Content="← Назад" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Click="Back_Click"/>
+            <TextBlock Text="Оформление заказа" Style="{StaticResource Header}" Margin="0,8,0,12"/>
+
+            <!-- Состав заказа -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="ModeText" FontSize="15" FontWeight="SemiBold"/>
+                    <DataGrid x:Name="ItemsGrid" MaxHeight="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2} ₽}" Width="110"/>
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding Total, Mode=OneWay, StringFormat={}{0:N2} ₽}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="TotalText" FontSize="20" FontWeight="Bold" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Способ получения -->
+            <Border Style="{StaticResource Card}" Margin="0,12">
+                <StackPanel>
+                    <TextBlock Text="Способ получения" FontSize="15" FontWeight="SemiBold"/>
+
+                    <RadioButton x:Name="PickupRadio" Content="Самовывоз из ПВЗ" GroupName="Delivery"
+                                 IsChecked="True" Checked="Delivery_Changed"/>
+                    <ComboBox x:Name="PickupBox" DisplayMemberPath="DisplayText" Margin="24,4,4,8"/>
+
+                    <RadioButton x:Name="CourierRadio" Content="Доставка по адресу" GroupName="Delivery"
+                                 Checked="Delivery_Changed"/>
+                    <TextBox x:Name="AddressBox" Margin="24,4,4,4"/>
+                    <TextBlock x:Name="CourierHint" Margin="24,0,4,4" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Button x:Name="SubmitButton" Content="Оформить заказ" HorizontalAlignment="Left" FontSize="15"
+                    Padding="24,10" Click="Submit_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

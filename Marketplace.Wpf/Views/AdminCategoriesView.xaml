@@ -1,0 +1,25 @@
+<UserControl x:Class="Marketplace.Wpf.Views.AdminCategoriesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="CategoriesList" DisplayMemberPath="Name" FontSize="14"
+                 SelectionChanged="CategoriesList_SelectionChanged"/>
+
+        <StackPanel Grid.Column="1" Margin="16,0,0,0" MaxWidth="400" HorizontalAlignment="Left">
+            <TextBlock Text="Название категории" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="NameBox" Width="300" HorizontalAlignment="Left"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="+ Добавить новую" Click="Add_Click"/>
+                <Button Content="Переименовать выбранную" Style="{StaticResource SecondaryButton}" Click="Rename_Click"/>
+            </StackPanel>
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="4,12">
+                Категории не удаляются, чтобы не терять связи с товарами и историей заказов.
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</UserControl>

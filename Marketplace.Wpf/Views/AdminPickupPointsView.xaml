@@ -1,0 +1,36 @@
+<UserControl x:Class="Marketplace.Wpf.Views.AdminPickupPointsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <DataGrid x:Name="PointsGrid" SelectionChanged="PointsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding PickupPointId}" Width="45"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="160"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                <DataGridTextColumn Header="Часы работы" Binding="{Binding WorkingHours}" Width="110"/>
+                <DataGridCheckBoxColumn Header="Работает" Binding="{Binding IsActive}" Width="75"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+            <TextBlock Text="Название" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="NameBox"/>
+            <TextBlock Text="Адрес" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="AddressBox"/>
+            <TextBlock Text="Часы работы" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="HoursBox"/>
+            <CheckBox x:Name="ActiveBox" Content="Работает (виден покупателям)" IsChecked="True" Margin="4,10"/>
+            <Button Content="+ Добавить новый ПВЗ" Click="Add_Click"/>
+            <Button Content="Сохранить выбранный" Style="{StaticResource SecondaryButton}" Click="Save_Click"/>
+            <Button Content="Очистить форму" Style="{StaticResource SecondaryButton}" Click="Clear_Click"/>
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="4,12">
+                Закрытый ПВЗ не удаляется, а скрывается от покупателей: на него ссылаются старые заказы.
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</UserControl>

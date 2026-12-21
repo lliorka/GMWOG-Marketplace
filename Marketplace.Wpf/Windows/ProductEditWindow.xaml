@@ -1,0 +1,88 @@
+<Window x:Class="Marketplace.Wpf.Windows.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар" Width="720" Height="640" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}" ResizeMode="CanResizeWithGrip">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton" Content="Сохранить" Padding="20,8" Click="Save_Click"/>
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Padding="20,8" IsCancel="True"/>
+        </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="230"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="HeaderText" Style="{StaticResource Header}"/>
+
+                    <TextBlock Text="Название *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="NameBox"/>
+
+                    <TextBlock Text="Описание" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="DescriptionBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Цена, ₽ *" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="PriceBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="На складе, шт. *" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="StockBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Штук в упаковке" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="PackBox" ToolTip="Оставьте пустым, если товар продаётся поштучно"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <CheckBox x:Name="AvailableBox" Content="Доступен для покупки" IsChecked="True" Margin="4,10"/>
+
+                    <TextBlock Text="Категории * (можно несколько)" Style="{StaticResource FieldLabel}"/>
+                    <Border BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" Background="White"
+                            Margin="4" Padding="6" MaxHeight="150">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="CategoriesList">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" MinWidth="150"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Фото -->
+            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                <TextBlock Text="Фото" Style="{StaticResource FieldLabel}"/>
+                <Border Background="White" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1"
+                        Height="200" Margin="4">
+                    <Image x:Name="PreviewImage" Stretch="Uniform" Margin="6"/>
+                </Border>
+                <TextBox x:Name="ImageBox" IsReadOnly="True" ToolTip="Имя файла в папке Images"/>
+                <Button Content="Выбрать файл..." Style="{StaticResource SecondaryButton}" Click="PickImage_Click"/>
+                <Button Content="Убрать фото" Style="{StaticResource SecondaryButton}" Click="ClearImage_Click"/>
+                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="4">
+                    Файл копируется в папку Images приложения, в БД сохраняется только его имя.
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

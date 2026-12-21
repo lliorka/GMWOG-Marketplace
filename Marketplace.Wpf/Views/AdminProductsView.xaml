@@ -1,0 +1,28 @@
+<UserControl x:Class="Marketplace.Wpf.Views.AdminProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <WrapPanel DockPanel.Dock="Top">
+            <TextBox x:Name="SearchBox" Width="220" KeyDown="SearchBox_KeyDown" ToolTip="Поиск по названию"/>
+            <Button Content="Найти" Style="{StaticResource SecondaryButton}" Click="Refresh_Click"/>
+            <Button Content="+ Добавить товар" Click="Add_Click"/>
+            <Button Content="Изменить" Click="Edit_Click"/>
+            <Button Content="Изменить остаток" Click="Stock_Click"/>
+            <Button Content="Доступен / недоступен" Style="{StaticResource SecondaryButton}" Click="ToggleAvailability_Click"/>
+        </WrapPanel>
+
+        <DataGrid x:Name="ProductsGrid" MouseDoubleClick="ProductsGrid_DoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ProductId}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Категории" Binding="{Binding CategoriesText, Mode=OneWay}" Width="180"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2} ₽}" Width="100"/>
+                <DataGridTextColumn Header="На складе" Binding="{Binding StockQuantity}" Width="80"/>
+                <DataGridTextColumn Header="В упаковке" Binding="{Binding PackSize}" Width="85"/>
+                <DataGridCheckBoxColumn Header="Доступен" Binding="{Binding IsAvailable}" Width="75"/>
+                <DataGridTextColumn Header="Рейтинг" Binding="{Binding AverageRating, StringFormat={}{0:0.0}}" Width="70"/>
+                <DataGridTextColumn Header="Фото" Binding="{Binding ImagePath}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
