@@ -136,8 +136,8 @@ git push -u origin feature/api-orders
 
 В конце `develop` → `main`. **Не заливайте весь проект одним коммитом** — оценивается реальный вклад каждого, его видно по истории. Удобный порядок:
 
-1. `feature/database` — скрипт БД (Студент 1)
-2. `feature/shared-dtos` — DTO и enum'ы (Студент 3) — после этого все работают параллельно
+1. `feature/database` — скрипт БД 
+2. `feature/shared-dtos` — DTO и enum'ы  — после этого все работают параллельно
 3. `feature/api-auth`, `feature/api-catalog`, `feature/wpf-core` — параллельно
 4. `feature/api-orders`, `feature/wpf-catalog`, `feature/wpf-admin`
 5. `feature/wpf-cart-orders` — финальная сборка пользовательского сценария
